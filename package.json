@@ -1,0 +1,35 @@
+{
+  "name": "material-storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Storybook con los componentes oficiales de Material 3 para web",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "theme": "node scripts/generar-tema.mjs",
+    "check:theme": "node scripts/generar-tema.mjs --check",
+    "check:hex": "node scripts/comprobar-hex.mjs",
+    "check": "npm run check:theme && npm run check:hex",
+    "dev": "npm run theme && storybook dev -p 6006",
+    "build": "npm run theme && npm run check:hex && storybook build -o storybook-static"
+  },
+  "dependencies": {
+    "@fontsource-variable/alumni-sans": "^6.0.1",
+    "@fontsource-variable/material-symbols-outlined": "^6.0.0",
+    "@fontsource/agdasima": "^6.0.0",
+    "@material/web": "^2.5.0",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-themes": "^11.1.0",
+    "@storybook/web-components-vite": "^11.1.0",
+    "esbuild": "^0.28.2",
+    "storybook": "^11.1.0",
+    "vite": "^8.4.6"
+  }
+}
